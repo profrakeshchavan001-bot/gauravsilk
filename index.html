@@ -119,12 +119,12 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:16px;paddi
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
 .card{background:var(--wine2);border:1px solid #e2b65a44;border-radius:150px 150px 14px 14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
 .card:hover{transform:translateY(-8px);border-color:var(--gold)}
-.card svg{width:100%;display:block}.card div{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column;gap:8px}
+.card svg{width:100%;display:block}.card>img{width:100%;aspect-ratio:400/520;object-fit:cover;object-position:bottom;display:block;cursor:zoom-in}.card div{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column;gap:8px}
 .card h3{font-size:28px;color:var(--gold2)}.card p{font-size:15px;color:var(--mute);flex:1}.card button{align-self:flex-start;padding:7px 18px}
 .note{margin-top:20px;font-size:13px;color:var(--mute)}
 </style>
 <section id="collection"><h2>Choose your motif</h2><p class="sub">The pallu and border tell you which Paithani you are looking at. Pick one and we will share real pieces, colours and prices.</p>
-<div class="grid" id="cards"></div><p class="note">Saree pictures are illustrations. Photos of the actual sarees will replace them.</p></section>
+<div class="grid" id="cards"></div><p class="note">The Lotus picture is a real saree. The other motif pictures are illustrations.</p></section>
 <section id="occasion"><h2>Dressed for the day</h2><p class="sub">Tap an occasion and we will suggest colours and motifs for it.</p><div class="occ">
 <button type="button" data-o="Wedding" style="background:linear-gradient(160deg,#7d1035,#3a0718)"><b>Bride</b>Rich pallu and deep shades for the wedding day.</button>
 <button type="button" data-o="Festival" style="background:linear-gradient(160deg,#8a5a05,#3a1a04)"><b>Festival</b>Bright colours for Gudi Padwa, Ganeshotsav and Diwali.</button>
@@ -202,7 +202,7 @@ function pick(i){const [n,b,d]=shades[i];hero.innerHTML=saree(b,d,'Peacock');sha
 shades.forEach(([n,b,d],i)=>{const e=document.createElement('button');e.type='button';e.setAttribute('aria-label',n);e.style.background=`linear-gradient(135deg,${b} 55%,${d} 55%)`;e.onclick=()=>pick(i);sw.append(e)});
 pick(0);
 [['Peacock','Peacock pallu','The classic mor design, a favourite for brides.',1],['Lotus','Lotus pallu','Kamal blooms with a soft, graceful spread.',2],['Muniya','Muniya','Rows of little parrots in bright green.',3],['Bangadi Mor','Bangadi Mor','A peacock inside a circle shaped like a bangle.',5]].forEach(([k,t,d,i])=>{
-const a=document.createElement('article');a.className='card';a.innerHTML=saree(shades[i][1],shades[i][2],k)+`<div><h3>${t}</h3><p>${d}</p><button class="btn" type="button">Ask about this</button></div>`;
+const a=document.createElement('article');a.className='card';a.innerHTML=(k==='Lotus'?'<img src="lotus.jpg" alt="Real Paithani with lotus design">':saree(shades[i][1],shades[i][2],k))+`<div><h3>${t}</h3><p>${d}</p><button class="btn" type="button">Ask about this</button></div>`;
 a.querySelector('button').onclick=()=>{m.value=t;order.scrollIntoView()};cards.append(a);m.add(new Option(t,t))});
 f.onsubmit=e=>{e.preventDefault();const t=`Namaskar, I am ${n.value}${c.value?' from '+c.value:''}. I want a ${m.value} Paithani for: ${o.value}. ${w.value}`;
 if(!WHATSAPP){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Copy message';b.onclick=()=>navigator.clipboard.writeText(t).then(()=>b.textContent='Copied').catch(()=>b.textContent='Select the text and copy');msg.textContent='Copy this and email it to gauravsilk03@gmail.com:\n'+t+'\n';msg.append(b);return}
@@ -310,7 +310,7 @@ wipe.animate([{transform:'translateY(101%)'},{transform:'none'}],{duration:380,e
 addEventListener('pageshow',()=>{wipe.getAnimations().forEach(x=>x.cancel());wipe.style.visibility='hidden';busy=false});
 document.addEventListener('click',e=>{
  if(!still)for(let i=0;i<8;i++){const p=mk('<i class="fx-spark"></i>');p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';document.body.append(p);p.animate([{translate:'0 0',opacity:1},{translate:`${Math.cos(i*.785)*45}px ${Math.sin(i*.785)*45}px`,opacity:0}],600).onfinish=()=>p.remove()}
- const pic=e.target.closest('.card svg,.g .art svg,.g .art img,.k svg');
+ const pic=e.target.closest('.card svg,.card>img,.g .art svg,.g .art img,.k svg');
  if(pic){e.preventDefault();e.stopPropagation();open(pic);return}
  const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
  if(h.endsWith('.html')){e.preventDefault();move(()=>location.href=h)}
